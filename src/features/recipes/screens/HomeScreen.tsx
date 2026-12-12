@@ -1,4 +1,4 @@
-﻿import Feather from '@expo/vector-icons/Feather';
+import Feather from '@expo/vector-icons/Feather';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
@@ -147,7 +147,19 @@ export function HomeScreen({ navigation }: Props) {
         onEndReachedThreshold={0.4}
         refreshing={refreshing}
         onRefresh={() => void refresh()}
-        ListFooterComponent={isFetchingNextPage ? (
+        ListFooterComponent={
+          <View style={{ gap: spacing.sm, paddingVertical: spacing.md }}>
+            {totalRecipes > 0 && (
+              <View style={{ gap: spacing.sm }}>
+                <Text style={[styles.brandLabel, { textAlign: 'center' }]}>
+                  {recipes.length} of {totalRecipes} recipes loaded
+                </Text>
+                <View style={{ height: 6, borderRadius: 6, backgroundColor: colors.primarySoft, overflow: 'hidden' }}>
+                  <View style={{ height: 6, backgroundColor: colors.primary, width: `${Math.min(100, recipes.length / totalRecipes * 100)}%` }} />
+                </View>
+              </View>
+            )}
+            {isFetchingNextPage ? (
           <LoadingIndicator size="small" message="Loading more recipes..." />
         ) : isFetchNextPageError ? (
           <ErrorBanner title="Could not load more" message={getApiErrorMessage(error)} onRetry={() => void loadMore(true)} />
@@ -155,7 +167,9 @@ export function HomeScreen({ navigation }: Props) {
           <ErrorBanner title="Refresh failed" message={getApiErrorMessage(error)} onRetry={() => void refresh()} />
         ) : !hasNextPage && recipes.length > 0 ? (
           <Text style={styles.emptySubtitle}>You have explored all recipes.</Text>
-        ) : undefined}
+        ) : null}
+          </View>
+        }
         ListHeaderComponent={renderHeader}
         ListEmptyComponent={
           <Card style={styles.emptyCard}>

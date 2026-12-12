@@ -1,4 +1,4 @@
-﻿import Feather from '@expo/vector-icons/Feather';
+import Feather from '@expo/vector-icons/Feather';
 import React, { useState } from 'react';
 import { Alert, Image, StyleSheet, Text, View } from 'react-native';
 import { Button, Card, ErrorBanner, ScreenContainer } from '../../../components';
