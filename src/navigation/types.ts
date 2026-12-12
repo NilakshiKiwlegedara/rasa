@@ -4,7 +4,7 @@ import type { NavigatorScreenParams } from '@react-navigation/native';
  * Unauthenticated flow routes for Login and Registration.
  */
 export type AuthStackParamList = {
-  Login: { prefilledUsername?: string } | undefined;
+  Login: { registrationNotice?: string } | undefined;
   Register: undefined;
 };
 

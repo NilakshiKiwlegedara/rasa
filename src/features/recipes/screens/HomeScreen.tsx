@@ -4,15 +4,21 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Button, Card, ScreenContainer } from '../../../components';
 import type { HomeStackParamList } from '../../../navigation/types';
+import { useAppSelector } from '../../../store/hooks';
 import { colors, radius, spacing, typography } from '../../../theme';
 
 type Props = NativeStackScreenProps<HomeStackParamList, 'HomeMain'>;
 
 /**
  * Temporary Home placeholder screen for Stage 02.
- * Demonstrates typed stack navigation to RecipeDetails before TheMealDB integration.
+ * Greets the signed-in user and demonstrates typed navigation to RecipeDetails.
  */
 export function HomeScreen({ navigation }: Props) {
+  const user = useAppSelector((state) => state.auth.user);
+  const displayName = user
+    ? `${user.firstName} ${user.lastName}`.trim()
+    : 'Chef';
+
   return (
     <ScreenContainer>
       <View style={styles.header}>
@@ -20,9 +26,9 @@ export function HomeScreen({ navigation }: Props) {
           <View style={styles.brandBadge}>
             <Feather name="compass" size={20} color={colors.primary} />
           </View>
-          <View>
+          <View style={styles.headerText}>
             <Text style={styles.brandTitle}>Rasa</Text>
-            <Text style={styles.brandSubtitle}>Food & Recipe Discovery</Text>
+            <Text style={styles.greeting}>Welcome back, {displayName}</Text>
           </View>
         </View>
       </View>
@@ -77,12 +83,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  headerText: {
+    flex: 1,
+  },
   brandTitle: {
     ...typography.h1,
     color: colors.primary,
   },
-  brandSubtitle: {
-    ...typography.caption,
+  greeting: {
+    ...typography.body,
     color: colors.textSecondary,
   },
   heroCard: {
