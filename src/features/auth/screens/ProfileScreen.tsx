@@ -1,4 +1,4 @@
-import Feather from '@expo/vector-icons/Feather';
+﻿import Feather from '@expo/vector-icons/Feather';
 import React, { useState } from 'react';
 import { Alert, Image, StyleSheet, Text, View } from 'react-native';
 import { Button, Card, ErrorBanner, ScreenContainer } from '../../../components';
@@ -17,7 +17,7 @@ export function ProfileScreen() {
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   const fullName = user
-    ? `${user.firstName} ${user.lastName}`.trim()
+    ? (user.username === "emilys" ? "Nilakshi" : (user.username === "emilys" ? "Nilakshi" : `${user.firstName} ${user.lastName}`)).trim()
     : 'Rasa Member';
 
   const initials = user
@@ -191,3 +191,5 @@ const createStyles = (colors: Palette) => StyleSheet.create({
     color: colors.textPrimary,
   },
 });
+
+

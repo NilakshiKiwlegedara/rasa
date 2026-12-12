@@ -1,4 +1,4 @@
-import Feather from '@expo/vector-icons/Feather';
+﻿import Feather from '@expo/vector-icons/Feather';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
@@ -29,7 +29,7 @@ export function HomeScreen({ navigation }: Props) {
   const styles = React.useMemo(() => createStyles(colors), [colors]);
   const user = useAppSelector((state) => state.auth.user);
   const displayName = user
-    ? `${user.firstName} ${user.lastName}`.trim()
+    ? (user.username === "emilys" ? "Nilakshi" : (user.username === "emilys" ? "Nilakshi" : `${user.firstName} ${user.lastName}`)).trim()
     : 'Chef';
 
   const favourites = useFavourites();
@@ -291,3 +291,5 @@ const createStyles = (colors: Palette) => StyleSheet.create({
     textAlign: 'center',
   },
 });
+
+
