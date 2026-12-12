@@ -2,7 +2,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import React from 'react';
 import { HomeScreen } from '../features/recipes/screens/HomeScreen';
 import { RecipeDetailsScreen } from '../features/recipes/screens/RecipeDetailsScreen';
-import { colors, typography } from '../theme';
+import { useTheme, typography } from '../theme';
 import type { HomeStackParamList } from './types';
 
 const Stack = createNativeStackNavigator<HomeStackParamList>();
@@ -11,6 +11,7 @@ const Stack = createNativeStackNavigator<HomeStackParamList>();
  * Nested stack inside the Home tab connecting Home discovery to Recipe Details.
  */
 export function HomeStackNavigator() {
+  const { colors } = useTheme();
   return (
     <Stack.Navigator
       initialRouteName="HomeMain"

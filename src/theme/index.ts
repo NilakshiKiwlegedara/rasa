@@ -31,3 +31,5 @@ export const navigationTheme: NavigationTheme = {
 
 export { colors, radius, shadows, spacing, typography };
 export type AppTheme = typeof theme;
+export { ThemeProvider, useTheme } from './ThemeProvider';
+export type { Palette } from './colors';

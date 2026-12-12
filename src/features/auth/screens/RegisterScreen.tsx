@@ -10,7 +10,7 @@ import {
   ScreenContainer,
 } from '../../../components';
 import type { AuthStackParamList } from '../../../navigation/types';
-import { colors, radius, spacing, typography } from '../../../theme';
+import { useTheme, type Palette, radius, spacing, typography } from '../../../theme';
 import { useRegisterMutation } from '../authApi';
 import { getAuthErrorMessage } from '../authErrors';
 
@@ -32,6 +32,8 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
  * Redirects to Login after success with a clear note about API simulation.
  */
 export function RegisterScreen({ navigation }: Props) {
+  const { colors } = useTheme();
+  const styles = React.useMemo(() => createStyles(colors), [colors]);
   const [register, { isLoading }] = useRegisterMutation();
 
   const [firstName, setFirstName] = useState('');
@@ -260,7 +262,7 @@ export function RegisterScreen({ navigation }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: Palette) => StyleSheet.create({
   topRow: {
     marginBottom: spacing.md,
   },

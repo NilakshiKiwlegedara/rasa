@@ -8,7 +8,7 @@ import {
   TextInputProps,
   View,
 } from 'react-native';
-import { colors, radius, spacing, typography } from '../theme';
+import { useTheme, type Palette, radius, spacing, typography } from '../theme';
 import type { FeatherIconName } from './Button';
 
 export interface InputProps extends TextInputProps {
@@ -35,6 +35,8 @@ export function Input({
   onBlur,
   ...rest
 }: InputProps) {
+  const { colors } = useTheme();
+  const styles = React.useMemo(() => createStyles(colors), [colors]);
   const [isFocused, setIsFocused] = useState(false);
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
 
@@ -120,7 +122,7 @@ export function Input({
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: Palette) => StyleSheet.create({
   wrapper: {
     marginBottom: spacing.lg,
   },

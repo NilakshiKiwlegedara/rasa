@@ -5,13 +5,15 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Button, Card, ErrorBanner, LoadingIndicator, RecipeImage, ScreenContainer } from '../../../components';
 import type { HomeStackParamList } from '../../../navigation/types';
 import { getApiErrorMessage } from '../../../services/apiErrors';
-import { colors, radius, spacing, typography } from '../../../theme';
+import { useTheme, type Palette, radius, spacing, typography } from '../../../theme';
 import { useFavourites } from '../../favourites/useFavourites';
 import { useGetRecipeByIdQuery } from '../recipesApi';
 
 type Props = NativeStackScreenProps<HomeStackParamList, 'RecipeDetails'>;
 
 export function RecipeDetailsScreen({ route }: Props) {
+  const { colors } = useTheme();
+  const styles = React.useMemo(() => createStyles(colors), [colors]);
   const { data: recipe, isLoading, isError, error, refetch } = useGetRecipeByIdQuery(route.params.recipeId);
   const favourites = useFavourites();
   if (isLoading) return <ScreenContainer><LoadingIndicator message="Loading recipe..." /></ScreenContainer>;
@@ -54,7 +56,7 @@ export function RecipeDetailsScreen({ route }: Props) {
     </ScreenContainer>
   );
 }
-const styles = StyleSheet.create({
+const createStyles = (colors: Palette) => StyleSheet.create({
   content: { gap: spacing.md },
   hero: { height: 260, borderRadius: radius.lg },
   eyebrow: { ...typography.label, color: colors.primary },

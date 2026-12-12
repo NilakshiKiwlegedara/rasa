@@ -10,7 +10,7 @@ import {
   View,
   ViewStyle,
 } from 'react-native';
-import { colors, spacing, typography } from '../theme';
+import { useTheme, type Palette, spacing, typography } from '../theme';
 
 export interface RecipeImageProps {
   uri?: string;
@@ -28,6 +28,8 @@ export function RecipeImage({
   containerStyle,
   imageStyle,
 }: RecipeImageProps) {
+  const { colors } = useTheme();
+  const styles = React.useMemo(() => createStyles(colors), [colors]);
   const [isLoading, setIsLoading] = useState(Boolean(uri));
   const [hasError, setHasError] = useState(!uri);
 
@@ -72,7 +74,7 @@ export function RecipeImage({
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: Palette) => StyleSheet.create({
   container: {
     backgroundColor: colors.backgroundSubtle,
     overflow: 'hidden',

@@ -2,7 +2,7 @@ import Feather from '@expo/vector-icons/Feather';
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { RecipeImage } from '../../../components';
-import { colors, radius, shadows, spacing, typography } from '../../../theme';
+import { useTheme, type Palette, radius, shadows, spacing, typography } from '../../../theme';
 import type { Recipe } from '../types';
 
 export interface RecipeCardProps {
@@ -24,6 +24,8 @@ export function RecipeCard({
   onPress,
   onToggleFavourite,
 }: RecipeCardProps) {
+  const { colors } = useTheme();
+  const styles = React.useMemo(() => createStyles(colors), [colors]);
   return (
     <Pressable
       onPress={() => onPress(recipe.id)}
@@ -114,7 +116,7 @@ export function RecipeCard({
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: Palette) => StyleSheet.create({
   card: {
     backgroundColor: colors.surface,
     borderRadius: radius.lg,
@@ -145,7 +147,7 @@ const styles = StyleSheet.create({
   cuisinePill: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.94)',
+    backgroundColor: colors.surface,
     borderRadius: radius.full,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.xs,
@@ -162,7 +164,7 @@ const styles = StyleSheet.create({
     width: spacing.minTouchTarget,
     height: spacing.minTouchTarget,
     borderRadius: radius.full,
-    backgroundColor: 'rgba(255, 255, 255, 0.94)',
+    backgroundColor: colors.surface,
     borderWidth: 1,
     borderColor: colors.border,
     alignItems: 'center',

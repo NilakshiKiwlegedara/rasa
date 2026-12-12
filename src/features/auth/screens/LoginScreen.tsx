@@ -11,7 +11,7 @@ import {
 } from '../../../components';
 import type { AuthStackParamList } from '../../../navigation/types';
 import { useAppDispatch } from '../../../store/hooks';
-import { colors, radius, spacing, typography } from '../../../theme';
+import { useTheme, type Palette, radius, spacing, typography } from '../../../theme';
 import { useLoginMutation } from '../authApi';
 import { getAuthErrorMessage } from '../authErrors';
 import { persistLoginSession } from '../authSlice';
@@ -27,6 +27,8 @@ interface LoginFormErrors {
  * Login screen integrated with DummyJSON POST /auth/login and Expo SecureStore.
  */
 export function LoginScreen({ navigation, route }: Props) {
+  const { colors } = useTheme();
+  const styles = React.useMemo(() => createStyles(colors), [colors]);
   const dispatch = useAppDispatch();
   const [login, { isLoading }] = useLoginMutation();
 
@@ -206,7 +208,7 @@ export function LoginScreen({ navigation, route }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: Palette) => StyleSheet.create({
   brandSection: {
     alignItems: 'center',
     marginTop: spacing.lg,

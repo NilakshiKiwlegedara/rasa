@@ -1,6 +1,6 @@
 import React from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
-import { colors, spacing, typography } from '../theme';
+import { useTheme, type Palette, spacing, typography } from '../theme';
 
 export interface LoadingIndicatorProps {
   message?: string;
@@ -16,6 +16,8 @@ export function LoadingIndicator({
   size = 'large',
   fullScreen = false,
 }: LoadingIndicatorProps) {
+  const { colors } = useTheme();
+  const styles = React.useMemo(() => createStyles(colors), [colors]);
   return (
     <View
       style={[styles.container, fullScreen && styles.fullScreen]}
@@ -28,7 +30,7 @@ export function LoadingIndicator({
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: Palette) => StyleSheet.create({
   container: {
     alignItems: 'center',
     justifyContent: 'center',

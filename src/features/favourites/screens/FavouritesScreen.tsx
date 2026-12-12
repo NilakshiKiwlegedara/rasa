@@ -5,12 +5,14 @@ import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button, Card, ErrorBanner, LoadingIndicator } from '../../../components';
 import type { MainTabParamList } from '../../../navigation/types';
-import { colors, radius, spacing, typography } from '../../../theme';
+import { useTheme, type Palette, radius, spacing, typography } from '../../../theme';
 import { RecipeCard } from '../../recipes/components/RecipeCard';
 import { useFavourites } from '../useFavourites';
 
 type Props = BottomTabScreenProps<MainTabParamList, 'FavouritesTab'>;
 export function FavouritesScreen({ navigation }: Props) {
+  const { colors } = useTheme();
+  const styles = React.useMemo(() => createStyles(colors), [colors]);
   const favourites = useFavourites();
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
@@ -38,7 +40,7 @@ export function FavouritesScreen({ navigation }: Props) {
     </SafeAreaView>
   );
 }
-const styles = StyleSheet.create({
+const createStyles = (colors: Palette) => StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.background },
   content: { padding: spacing.lg, width: '100%', maxWidth: spacing.maxContentWidth, alignSelf: 'center', flexGrow: 1 },
   header: { gap: spacing.sm, marginBottom: spacing.lg },

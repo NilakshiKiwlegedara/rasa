@@ -5,7 +5,7 @@ import { Platform } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ProfileScreen } from '../features/auth/screens/ProfileScreen';
 import { FavouritesScreen } from '../features/favourites/screens/FavouritesScreen';
-import { colors, typography } from '../theme';
+import { useTheme, typography } from '../theme';
 import { HomeStackNavigator } from './HomeStackNavigator';
 import type { MainTabParamList } from './types';
 
@@ -15,6 +15,7 @@ const Tab = createBottomTabNavigator<MainTabParamList>();
  * Primary authenticated bottom tab navigation: Home, Favourites, and Profile.
  */
 export function MainTabNavigator() {
+  const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const bottomInset = Math.max(insets.bottom, Platform.OS === 'android' ? 8 : 0);
 

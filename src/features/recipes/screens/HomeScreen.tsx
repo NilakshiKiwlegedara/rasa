@@ -12,7 +12,7 @@ import {
 import type { HomeStackParamList } from '../../../navigation/types';
 import { getApiErrorMessage } from '../../../services/apiErrors';
 import { useAppSelector } from '../../../store/hooks';
-import { colors, radius, spacing, typography } from '../../../theme';
+import { useTheme, type Palette, radius, spacing, typography } from '../../../theme';
 import { RecipeCard } from '../components/RecipeCard';
 import { RECIPES_PAGE_SIZE, useGetRecipesInfiniteQuery } from '../recipesApi';
 import { useFavourites } from '../../favourites/useFavourites';
@@ -25,6 +25,8 @@ type Props = NativeStackScreenProps<HomeStackParamList, 'HomeMain'>;
  * Renders personalized greeting, intro header, and recipe cards.
  */
 export function HomeScreen({ navigation }: Props) {
+  const { colors } = useTheme();
+  const styles = React.useMemo(() => createStyles(colors), [colors]);
   const user = useAppSelector((state) => state.auth.user);
   const displayName = user
     ? `${user.firstName} ${user.lastName}`.trim()
@@ -179,7 +181,7 @@ export function HomeScreen({ navigation }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: Palette) => StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: colors.background,

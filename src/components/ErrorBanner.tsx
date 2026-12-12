@@ -1,7 +1,7 @@
 import Feather from '@expo/vector-icons/Feather';
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { colors, radius, spacing, typography } from '../theme';
+import { useTheme, type Palette, radius, spacing, typography } from '../theme';
 
 export interface ErrorBannerProps {
   title?: string;
@@ -21,6 +21,9 @@ export function ErrorBanner({
   onRetry,
   onDismiss,
 }: ErrorBannerProps) {
+  const { colors } = useTheme();
+  const styles = React.useMemo(() => createStyles(colors), [colors]);
+  const variantPalette = createVariantPalette(colors);
   const palette = variantPalette[variant];
 
   return (
@@ -76,7 +79,7 @@ export function ErrorBanner({
   );
 }
 
-const variantPalette = {
+const createVariantPalette = (colors: Palette) => ({
   error: {
     background: colors.errorBackground,
     border: colors.errorBorder,
@@ -98,9 +101,9 @@ const variantPalette = {
     text: colors.success,
     icon: 'check-circle' as const,
   },
-};
+});
 
-const styles = StyleSheet.create({
+const createStyles = (colors: Palette) => StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'flex-start',

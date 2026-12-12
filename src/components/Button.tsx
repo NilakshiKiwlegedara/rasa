@@ -9,7 +9,7 @@ import {
   View,
   ViewStyle,
 } from 'react-native';
-import { colors, radius, spacing, typography } from '../theme';
+import { useTheme, type Palette, radius, spacing, typography } from '../theme';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'danger';
 export type FeatherIconName = React.ComponentProps<typeof Feather>['name'];
@@ -40,6 +40,10 @@ export function Button({
   style,
   accessibilityLabel,
 }: ButtonProps) {
+  const { colors } = useTheme();
+  const styles = buttonStyles;
+  const variantStyles = createVariantStyles(colors);
+  const pressedVariantStyles = createPressedStyles(colors);
   const isDisabled = disabled || loading;
 
   const textColor =
@@ -84,7 +88,7 @@ export function Button({
   );
 }
 
-const styles = StyleSheet.create({
+const buttonStyles = StyleSheet.create({
   base: {
     minHeight: spacing.minTouchTarget,
     borderRadius: radius.md,
@@ -112,7 +116,7 @@ const styles = StyleSheet.create({
   },
 });
 
-const variantStyles: Record<ButtonVariant, ViewStyle> = {
+const createVariantStyles = (colors: Palette): Record<ButtonVariant, ViewStyle> => ({
   primary: {
     backgroundColor: colors.primary,
   },
@@ -129,9 +133,9 @@ const variantStyles: Record<ButtonVariant, ViewStyle> = {
     borderWidth: 1,
     borderColor: colors.errorBorder,
   },
-};
+});
 
-const pressedVariantStyles: Record<ButtonVariant, ViewStyle> = {
+const createPressedStyles = (colors: Palette): Record<ButtonVariant, ViewStyle> => ({
   primary: {
     backgroundColor: colors.primaryPressed,
   },
@@ -144,4 +148,4 @@ const pressedVariantStyles: Record<ButtonVariant, ViewStyle> = {
   danger: {
     opacity: 0.85,
   },
-};
+});

@@ -9,7 +9,7 @@ import {
   ViewStyle,
 } from 'react-native';
 import { Edge, SafeAreaView } from 'react-native-safe-area-context';
-import { colors, spacing } from '../theme';
+import { useTheme, type Palette, spacing } from '../theme';
 
 export interface ScreenContainerProps {
   children: React.ReactNode;
@@ -30,6 +30,8 @@ export function ScreenContainer({
   edges = ['top', 'left', 'right'],
   contentStyle,
 }: ScreenContainerProps) {
+  const { colors } = useTheme();
+  const styles = React.useMemo(() => createStyles(colors), [colors]);
   const innerContent = (
     <View style={[styles.inner, contentStyle]}>{children}</View>
   );
@@ -62,7 +64,7 @@ export function ScreenContainer({
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: Palette) => StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: colors.background,

@@ -3,13 +3,15 @@ import React, { useState } from 'react';
 import { Alert, Image, StyleSheet, Text, View } from 'react-native';
 import { Button, Card, ErrorBanner, ScreenContainer } from '../../../components';
 import { useAppDispatch, useAppSelector } from '../../../store/hooks';
-import { colors, radius, spacing, typography } from '../../../theme';
+import { useTheme, type Palette, radius, spacing, typography } from '../../../theme';
 import { logoutUser } from '../authSlice';
 
 /**
  * Authenticated user profile screen displaying account details and secure logout.
  */
 export function ProfileScreen() {
+  const { colors, dark, ready, toggle } = useTheme();
+  const styles = React.useMemo(() => createStyles(colors), [colors]);
   const dispatch = useAppDispatch();
   const user = useAppSelector((state) => state.auth.user);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
@@ -100,6 +102,11 @@ export function ProfileScreen() {
         message="Your access and refresh tokens remain securely stored across app restarts until you log out."
       />
 
+      <Card style={{ gap: spacing.sm, marginBottom: spacing.lg }}>
+        <Text style={styles.name}>Appearance</Text>
+        <Text style={styles.subheading}>Your display preference is saved on this device.</Text>
+        <Button title={dark ? 'Switch to light mode' : 'Switch to dark mode'} leftIcon={dark ? 'sun' : 'moon'} variant="secondary" disabled={!ready} onPress={toggle} />
+      </Card>
       <Button
         title="Log Out"
         variant="danger"
@@ -111,7 +118,7 @@ export function ProfileScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: Palette) => StyleSheet.create({
   header: {
     marginBottom: spacing.xl,
   },
