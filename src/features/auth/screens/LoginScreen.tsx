@@ -1,6 +1,6 @@
 import Feather from '@expo/vector-icons/Feather';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import {
   Button,
@@ -15,13 +15,9 @@ import { useTheme, type Palette, radius, spacing, typography } from '../../../th
 import { useLoginMutation } from '../authApi';
 import { getAuthErrorMessage } from '../authErrors';
 import { persistLoginSession } from '../authSlice';
+import { validateLogin, type LoginFormErrors } from '../validation';
 
 type Props = NativeStackScreenProps<AuthStackParamList, 'Login'>;
-
-interface LoginFormErrors {
-  username?: string;
-  password?: string;
-}
 
 /**
  * Login screen integrated with DummyJSON POST /auth/login and Expo SecureStore.
@@ -36,34 +32,14 @@ export function LoginScreen({ navigation, route }: Props) {
   const [password, setPassword] = useState('');
   const [fieldErrors, setFieldErrors] = useState<LoginFormErrors>({});
   const [apiError, setApiError] = useState<string | null>(null);
-  const [notice, setNotice] = useState<string | null>(
-    route.params?.registrationNotice ?? null
-  );
+  const notice = route.params?.registrationNotice;
 
   const passwordInputRef = useRef<React.ComponentRef<typeof TextInput>>(null);
 
-  useEffect(() => {
-    if (route.params?.registrationNotice) {
-      setNotice(route.params.registrationNotice);
-    }
-  }, [route.params?.registrationNotice]);
+
 
   const validate = (): boolean => {
-    const errors: LoginFormErrors = {};
-    const trimmedUsername = username.trim();
-
-    if (!trimmedUsername) {
-      errors.username = 'Please enter your username.';
-    } else if (trimmedUsername.length < 3) {
-      errors.username = 'Username must be at least 3 characters.';
-    }
-
-    if (!password) {
-      errors.password = 'Please enter your password.';
-    } else if (password.length < 4) {
-      errors.password = 'Password must be at least 4 characters.';
-    }
-
+    const errors = validateLogin(username, password);
     setFieldErrors(errors);
     return Object.keys(errors).length === 0;
   };
@@ -119,7 +95,7 @@ export function LoginScreen({ navigation, route }: Props) {
             variant="info"
             title="Simulated Registration Complete"
             message={notice}
-            onDismiss={() => setNotice(null)}
+            onDismiss={() => navigation.setParams({ registrationNotice: undefined })}
           />
         ) : null}
 

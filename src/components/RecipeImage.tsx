@@ -1,5 +1,5 @@
 import Feather from '@expo/vector-icons/Feather';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import {
   ActivityIndicator,
   Image,
@@ -22,7 +22,11 @@ export interface RecipeImageProps {
 /**
  * Recipe image with loading placeholder and graceful error fallback.
  */
-export function RecipeImage({
+export function RecipeImage(props: RecipeImageProps) {
+  return <RecipeImageContent key={props.uri ?? ''} {...props} />;
+}
+
+function RecipeImageContent({
   uri,
   accessibilityLabel,
   containerStyle,
@@ -33,10 +37,7 @@ export function RecipeImage({
   const [isLoading, setIsLoading] = useState(Boolean(uri));
   const [hasError, setHasError] = useState(!uri);
 
-  useEffect(() => {
-    setHasError(!uri);
-    setIsLoading(Boolean(uri));
-  }, [uri]);
+
 
   return (
     <View style={[styles.container, containerStyle]}>
