@@ -18,11 +18,11 @@ export const dummyJsonApi = createApi({
   reducerPath: 'dummyJsonApi',
   baseQuery: fetchBaseQuery({
     baseUrl: 'https://dummyjson.com',
-    prepareHeaders: (headers, { getState }) => {
+    prepareHeaders: (headers, { getState, endpoint }) => {
       const state = getState() as AuthStateSlice;
       const token = state.auth?.accessToken;
 
-      if (token) {
+      if (token && endpoint === 'getMe' && !headers.has('Authorization')) {
         headers.set('Authorization', `Bearer ${token}`);
       }
       headers.set('Content-Type', 'application/json');

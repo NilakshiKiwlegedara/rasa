@@ -14,8 +14,7 @@ export type AuthStackParamList = {
 export type HomeStackParamList = {
   HomeMain: undefined;
   RecipeDetails: {
-    recipeId: string;
-    recipeTitle?: string;
+    recipeId: number;
   };
 };
 

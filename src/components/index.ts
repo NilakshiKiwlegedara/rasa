@@ -8,5 +8,7 @@ export { Input } from './Input';
 export type { InputProps } from './Input';
 export { LoadingIndicator } from './LoadingIndicator';
 export type { LoadingIndicatorProps } from './LoadingIndicator';
+export { RecipeImage } from './RecipeImage';
+export type { RecipeImageProps } from './RecipeImage';
 export { ScreenContainer } from './ScreenContainer';
 export type { ScreenContainerProps } from './ScreenContainer';

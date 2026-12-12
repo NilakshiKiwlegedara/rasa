@@ -1,2 +1,6 @@
-// Recipe discovery screens and API integration will be implemented in later stages.
-export {};
+export { RecipeCard } from './components/RecipeCard';
+export type { RecipeCardProps } from './components/RecipeCard';
+export * from './recipesApi';
+export { HomeScreen } from './screens/HomeScreen';
+export { RecipeDetailsScreen } from './screens/RecipeDetailsScreen';
+export * from './types';

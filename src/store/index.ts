@@ -1,4 +1,5 @@
 import { configureStore } from '@reduxjs/toolkit';
+import favouritesReducer from '../features/favourites/favouritesSlice';
 import authReducer from '../features/auth/authSlice';
 import { dummyJsonApi } from '../services/dummyJsonApi';
 
@@ -8,6 +9,7 @@ import { dummyJsonApi } from '../services/dummyJsonApi';
 export const store = configureStore({
   reducer: {
     auth: authReducer,
+    favourites: favouritesReducer,
     [dummyJsonApi.reducerPath]: dummyJsonApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>

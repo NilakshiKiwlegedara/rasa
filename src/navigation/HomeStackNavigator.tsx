@@ -33,10 +33,10 @@ export function HomeStackNavigator() {
       <Stack.Screen
         name="RecipeDetails"
         component={RecipeDetailsScreen}
-        options={({ route }) => ({
-          title: route.params.recipeTitle ?? 'Recipe Details',
+        options={{
+          title: 'Recipe Details',
           headerBackTitle: 'Home',
-        })}
+        }}
       />
     </Stack.Navigator>
   );

@@ -128,6 +128,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     alignSelf: 'flex-start',
     marginTop: spacing.sm,
+    minHeight: spacing.minTouchTarget,
     paddingVertical: spacing.xs,
     gap: spacing.xs,
   },
@@ -136,8 +137,8 @@ const styles = StyleSheet.create({
     fontSize: 13,
   },
   dismissButton: {
-    minWidth: 32,
-    minHeight: 32,
+    minWidth: spacing.minTouchTarget,
+    minHeight: spacing.minTouchTarget,
     alignItems: 'center',
     justifyContent: 'center',
     marginLeft: spacing.xs,
