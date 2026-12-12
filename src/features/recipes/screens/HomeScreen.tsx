@@ -29,8 +29,8 @@ export function HomeScreen({ navigation }: Props) {
   const styles = React.useMemo(() => createStyles(colors), [colors]);
   const user = useAppSelector((state) => state.auth.user);
   const displayName = user
-    ? (user.username === "emilys" ? "Nilakshi" : (user.username === "emilys" ? "Nilakshi" : `${user.firstName} ${user.lastName}`)).trim()
-    : 'Chef';
+  ? `${user.firstName} ${user.lastName}`
+  : 'Chef';
 
   const favourites = useFavourites();
   const { data, isLoading, isError, error, refetch, fetchNextPage,

@@ -17,8 +17,8 @@ export function ProfileScreen() {
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   const fullName = user
-    ? (user.username === "emilys" ? "Nilakshi" : (user.username === "emilys" ? "Nilakshi" : `${user.firstName} ${user.lastName}`)).trim()
-    : 'Rasa Member';
+  ? `${user.firstName} ${user.lastName}`.trim()
+  : 'Rasa Member';
 
   const initials = user
     ? `${user.firstName?.[0] ?? ''}${user.lastName?.[0] ?? ''}`.toUpperCase()
