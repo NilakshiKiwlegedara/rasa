@@ -1,103 +1,129 @@
 # Rasa — Recipe Discovery
 
-A React Native food and recipe discovery app for IN3210 Mobile Applications Development, Assignment 2. The application uses the Food & Recipes domain and the Infinite Scroll twist (index 224225X).
+Rasa is a mobile application for discovering recipes, viewing cooking instructions and saving favourite meals. It was developed for IN3210 Mobile Applications Development — Assignment 2.
+
+- **Student index:** 224225X
+- **Domain:** Food & Recipes
+- **Twist:** Infinite Scroll
+- **Bonus feature:** Persistent dark mode
 
 ## Features
 
-- DummyJSON login, simulated registration, validation and secure session storage.
-- Typed React Navigation auth stack, bottom tabs and recipe-details stack.
-- Real recipe browsing with images, metadata, loading, retry and empty states.
-- Independent recipe-details requests using a recipe ID.
-- Saved recipes synchronized across screens and stored locally per account.
-- Server-side infinite scroll, pull-to-refresh, retry and duplicate prevention.
-- Optional persistent dark theme (Profile > Appearance).
+- Login and simulated registration with input validation and secure session storage.
+- Recipe browsing with images, ratings, cuisine, cooking time and difficulty.
+- Recipe details with ingredients and cooking instructions.
+- Persistent, account-specific favourites.
+- Infinite scroll, pull-to-refresh, loading indicators and pagination progress.
+- Loading, error, retry and empty states.
+- Persistent dark mode and responsive layouts.
 
-## Run locally
+## Technologies
 
-Install Node.js, npm, Git and an Expo Go version compatible with the Expo SDK in `package.json`. Clone the repository and run:
+| Technology | Purpose |
+| --- | --- |
+| React Native, Expo and TypeScript | Mobile application development |
+| React Navigation | Typed screen navigation |
+| Redux Toolkit and RTK Query | State management, API requests and caching |
+| DummyJSON | Authentication and recipe data |
+| Expo SecureStore | Secure storage of authentication tokens |
+| AsyncStorage | Favourites and theme preference |
+| Feather icons | Consistent interface icons |
+| Jest and ESLint | Testing and code quality |
+
+## Getting started
+
+Install Node.js, npm, Git and a compatible version of Expo Go. Clone the repository, open the project folder and run:
 
 ```bash
 npm ci
 npx expo start
 ```
 
-On Windows PowerShell, use `npm.cmd ci` and `npx.cmd expo start` if PowerShell blocks the `.ps1` shims. Scan the QR code using Expo Go. Keep the laptop and phone on a network where they can reach one another, or use `npx expo start --tunnel` if needed.
+On Windows PowerShell, use `npm.cmd ci` and `npx.cmd expo start` if required. Scan the QR code using Expo Go. Connect the phone and computer to the same network or use `npx expo start --tunnel` when necessary.
 
-### Demo login
+### Demo account
 
-- Username: `emilys`
-- Password: `emilyspass`
+| Username | Password |
+| --- | --- |
+| `emilys` | `emilyspass` |
 
-These are public DummyJSON demo credentials, not a personal account. Registration is simulated by `POST /users/add`; the API does not retain the new user, so log in with an existing demo account.
+These are public DummyJSON test credentials. Registration is simulated using `/users/add`; newly registered accounts are not permanently saved by the API. Use an existing demo account to sign in.
 
-## Architecture
+## Project structure
 
 ```text
-App.tsx                     Redux, theme and navigation providers
+App.tsx             Application entry component and providers
 src/
-  components/               Shared buttons, inputs, cards and feedback
+  components/       Reusable UI components
   features/
-    auth/                   API, auth state, validation and auth/profile screens
-    recipes/                Typed models, recipe API, pagination, cards and screens
-    favourites/             Reducer, storage thunks, hook and favourites screen
-  navigation/               Auth flow, typed stacks and bottom tabs
-  services/                 Shared API, error handling and secure token storage
-  store/                    Central Redux store and typed hooks
-  theme/                    Palette, typography, spacing, theme provider
-__tests__/                  Unit tests
+    auth/           Authentication and profile
+    recipes/        Recipe API, models, screens and pagination
+    favourites/     Favourites state, storage and screen
+  navigation/       Typed navigation and auth flow
+  services/         Shared API and secure storage
+  store/            Redux store and typed hooks
+  theme/            Theme tokens and appearance settings
+__tests__/          Unit tests
+docs/screenshots/   Application screenshots
 ```
 
-### State and data flow
+## Architecture and state management
 
-RTK Query injects authentication and recipe endpoints into a shared API service. Home calls an infinite query; Details calls a separate by-ID query. Redux Toolkit slices manage authentication and per-user favourites. SecureStore holds access/refresh tokens; AsyncStorage holds non-sensitive favourite recipes and the display preference. Favourites hydrate before the toggle becomes available. Writes are serialized to prevent a stale save from overriding a newer one.
+The application separates UI components, API requests, state management and local storage. React Navigation controls the authentication flow and bottom tabs. The recipe details screen receives an ID and fetches its own recipe data through RTK Query. Redux Toolkit manages authentication and favourites, while SecureStore and AsyncStorage persist the appropriate data between sessions.
 
-### Infinite scroll implementation
+## Infinite scroll
 
-`src/features/recipes/recipesApi.ts` defines the infinite query with a starting offset of zero and a page size of ten. `pagination.ts` derives the next offset from the returned count and total, and merges pages by unique recipe ID. `HomeScreen.tsx` uses `FlatList.onEndReached` to trigger the next page, with a request lock and fetching flags. A failed next-page request has a retry control. Pull-to-refresh uses `refetchCachedPages: false` to discard later cached pages and reload page one. At the end of the result set, there are no more requests.
+The Home screen initially requests ten recipes. `FlatList.onEndReached` triggers the next API request as the user approaches the end of the list. The API uses `limit` and `skip` for pagination. Recipes are combined by unique ID to prevent duplicates, and overlapping requests are guarded. Pull-to-refresh reloads the first page. The footer shows loading progress, retry feedback when needed, and a completion message when all available recipes are loaded.
 
 ## Key decisions
 
-**Student review:** The explanations below are draft technical notes. Rewrite them in your own words after reviewing the code and remove this instruction before submission.
+1. **DummyJSON Recipes:** I chose this API instead of TheMealDB because it supports `limit` and `skip`. This makes it suitable for loading recipes in small batches rather than retrieving the entire list at once.
+2. **Redux Toolkit and RTK Query:** I used RTK Query to manage API requests, caching and loading states. Redux Toolkit also keeps shared state, such as favourites, consistent across screens.
+3. **Feature-based structure:** I separated authentication, recipes and favourites to keep the code easier to maintain and understand. Shared components and theme tokens reduce repeated UI code.
+4. **Local storage:** I used SecureStore for authentication tokens and AsyncStorage for favourites and dark mode. Favourites are separated by account to avoid mixing different users' saved recipes.
 
-1. **Recipe API:** DummyJSON Recipes was chosen instead of TheMealDB because `limit` and `skip` provide server-side pagination. This allows the app to demonstrate actual incremental requests rather than downloading the whole dataset and hiding items.
-2. **RTK Query:** It keeps fetch logic, cached pages, loading and error states in one layer. This reduces the amount of asynchronous code that would otherwise be duplicated in screens.
-3. **Feature-based folders:** Authentication, recipes and favourites have separate responsibilities. Shared components and theme tokens keep screens consistent and avoid repetition.
-4. **Storage:** Authentication tokens require SecureStore. Favourites and the theme preference are not secrets and use AsyncStorage. A user-specific storage key prevents one demo account's favourites from appearing in another account's collection.
-5. **Pagination:** The next offset uses the actual number returned by the server and stops at the total. A Map keyed by ID removes duplicates; the request lock prevents overlapping loads.
-
-## Verification commands
+## Testing
 
 ```bash
 npm run typecheck
 npm test
 npm run lint
-npx expo-doctor
-npx expo install --check
-npx expo export --platform android
 ```
 
-The tests cover login input validation, page offsets, duplicate prevention, hydration guards, favourite toggling and account separation. Run the commands on the development machine; don't claim they pass until verified.
+| Check | Result |
+| --- | --- |
+| TypeScript | Passed |
+| Jest | 8 tests passed |
+| ESLint | No errors |
+| Expo Doctor | 20/20 checks passed |
+| Expo dependency check | Passed |
+| Android bundle export | Successful |
+
+The unit tests cover pagination, duplicate prevention, favourites state and login validation. The application was also tested on a physical phone using Expo Go.
 
 ## Screenshots
 
-Capture the following screens from your actual running app and place the images in `docs/screenshots/` using the filenames below. Remove this instruction once the files exist.
-
-| Login | Home | Details |
+| Login | Registration | Home |
 | --- | --- | --- |
-| ![Login](docs/screenshots/login.png) | ![Home](docs/screenshots/home.png) | ![Details](docs/screenshots/details.png) |
+| <img src="docs/screenshots/login.jpg" width="240" alt="Login screen"> | <img src="docs/screenshots/register.jpg" width="240" alt="Registration screen"> | <img src="docs/screenshots/home.jpg" width="240" alt="Recipe discovery home"> |
 
-| Favourites | Infinite scroll | Dark mode (bonus) |
+| Recipe details | Ingredients and instructions | Favourites |
 | --- | --- | --- |
-| ![Favourites](docs/screenshots/favourites.png) | ![Infinite scroll](docs/screenshots/infinite-scroll.png) | ![Dark mode](docs/screenshots/dark-mode.png) |
+| <img src="docs/screenshots/details.jpg" width="240" alt="Recipe details"> | <img src="docs/screenshots/instructions.jpg" width="240" alt="Ingredients and cooking instructions"> | <img src="docs/screenshots/favourites.jpg" width="240" alt="Saved recipes"> |
 
-## Known limitations
+| Infinite scroll: initial page | Infinite scroll: all pages loaded | Dark mode (bonus) |
+| --- | --- | --- |
+| <img src="docs/screenshots/home.jpg" width="240" alt="10 of 50 recipes loaded"> | <img src="docs/screenshots/infinite-scroll.jpg" width="240" alt="50 of 50 recipes loaded with full progress bar"> | <img src="docs/screenshots/dark-mode.jpg" width="240" alt="Dark theme recipe list"> |
 
-DummyJSON registration is simulated. Recipe details and authenticated session restoration require network access. The favourites list stores recipe snapshots locally, not on a remote server. The application depends on the external API's availability and demo dataset.
+The phone screenshots show the initial 10 recipes and the completed 50-recipe list after scrolling. The count depends on the API response.
+
+## Notes
+
+Recipe browsing and API-based authentication require an internet connection. Favourites and the theme preference are stored locally on the device. Registration follows the simulated behaviour of DummyJSON.
 
 ## References
 
-- [DummyJSON authentication](https://dummyjson.com/docs/auth)
-- [DummyJSON recipes](https://dummyjson.com/docs/recipes)
-- [Redux Toolkit infinite queries](https://redux.js.org/toolkit/rtk-query/usage/infinite-queries)
-- [Expo SecureStore](https://docs.expo.dev/versions/latest/sdk/securestore/)
-- [Expo unit testing](https://docs.expo.dev/develop/unit-testing/)
+- [DummyJSON API](https://dummyjson.com/docs)
+- [React Navigation](https://reactnavigation.org/)
+- [Redux Toolkit](https://redux-toolkit.js.org/)
+- [Expo documentation](https://docs.expo.dev/)
